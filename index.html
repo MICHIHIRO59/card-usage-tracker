@@ -95,8 +95,8 @@ function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"
 function period(c,ref=new Date()){
  const cutoff=c.cutoff, y=ref.getFullYear(),m=ref.getMonth();
  if(cutoff===31){const start=new Date(y,m,1),end=new Date(y,m+1,0);return [ymd(start),ymd(end)]}
- let end=new Date(y,m,cutoff);
- if(ref<end){end=new Date(y,m-1,cutoff)}
+ // 締日当日までは当月締め、締日を過ぎたら翌月締めの期間にする
+ let end = ref.getDate() > cutoff ? new Date(y,m+1,cutoff) : new Date(y,m,cutoff);
  let start=new Date(end.getFullYear(),end.getMonth()-1,cutoff+1);
  return [ymd(start),ymd(end)]
 }
